@@ -3,78 +3,159 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════════
-   DESIGN TOKENS — Light Mode
-   To retheme: change --color-accent below, that's it.
+   PALETTE 1 — Midnight Blueprint (default)
    ═══════════════════════════════════════════════════ */
 :root {
-  /* Accent — ONE line to retheme the whole site */
-  --color-accent: #E8865A;
-  --color-accent-hover: #D4724A;
-  --color-accent-subtle: #FDF0EA;
+  --color-accent:        #2563EB;
+  --color-accent-hover:  #1D4ED8;
+  --color-accent-subtle: #EEF3FE;
+  --color-bg-primary:    #F4F6FB;
+  --color-bg-secondary:  #EBF0F8;
+  --color-bg-tertiary:   #DCE5F2;
+  --color-text-primary:  #0D1B2A;
+  --color-text-secondary:#3D5166;
+  --color-text-muted:    #7A90A6;
+  --color-text-inverse:  #F4F6FB;
+  --color-border:        #D1D9E8;
+  --color-border-hover:  #B8C6DE;
+}
+.dark {
+  --color-accent:        #3B82F6;
+  --color-accent-hover:  #60A5FA;
+  --color-accent-subtle: #0F1D3A;
+  --color-bg-primary:    #0A0F1E;
+  --color-bg-secondary:  #0F1629;
+  --color-bg-tertiary:   #162035;
+  --color-text-primary:  #E8EDF5;
+  --color-text-secondary:#A3B4C6;
+  --color-text-muted:    #617D96;
+  --color-text-inverse:  #0A0F1E;
+  --color-border:        #1A2540;
+  --color-border-hover:  #253558;
+}
 
-  /* Surfaces */
-  --color-bg-primary: #FAFAF9;
-  --color-bg-secondary: #F3F3F0;
-  --color-bg-tertiary: #EBEBEB;
+/* ═══════════════════════════════════════════════════
+   PALETTE 2 — Terminal Emerald
+   ═══════════════════════════════════════════════════ */
+.theme-emerald {
+  --color-accent:        #059669;
+  --color-accent-hover:  #047857;
+  --color-accent-subtle: #ECFDF5;
+  --color-bg-primary:    #F7FAF7;
+  --color-bg-secondary:  #EEF7EE;
+  --color-bg-tertiary:   #E0EEE0;
+  --color-text-primary:  #0F1F18;
+  --color-text-secondary:#2D4A35;
+  --color-text-muted:    #6B917A;
+  --color-text-inverse:  #F7FAF7;
+  --color-border:        #D4EDE3;
+  --color-border-hover:  #B0D9C0;
+}
+.dark.theme-emerald {
+  --color-accent:        #10B981;
+  --color-accent-hover:  #34D399;
+  --color-accent-subtle: #062814;
+  --color-bg-primary:    #090E0B;
+  --color-bg-secondary:  #0D1510;
+  --color-bg-tertiary:   #141F17;
+  --color-text-primary:  #E2F0E8;
+  --color-text-secondary:#8BAF97;
+  --color-text-muted:    #536B5C;
+  --color-text-inverse:  #090E0B;
+  --color-border:        #162820;
+  --color-border-hover:  #253D2C;
+}
 
-  /* Text */
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #525252;
-  --color-text-muted: #A3A3A3;
-  --color-text-inverse: #FAFAF9;
+/* ═══════════════════════════════════════════════════
+   PALETTE 3 — Slate + Amber
+   ═══════════════════════════════════════════════════ */
+.theme-amber {
+  --color-accent:        #D97706;
+  --color-accent-hover:  #B45309;
+  --color-accent-subtle: #FFFBEB;
+  --color-bg-primary:    #FAFAF7;
+  --color-bg-secondary:  #F3F0E8;
+  --color-bg-tertiary:   #EAE5D8;
+  --color-text-primary:  #1C1917;
+  --color-text-secondary:#4A3728;
+  --color-text-muted:    #8A7060;
+  --color-text-inverse:  #FAFAF7;
+  --color-border:        #E8E2D9;
+  --color-border-hover:  #D4C8B0;
+}
+.dark.theme-amber {
+  --color-accent:        #F59E0B;
+  --color-accent-hover:  #FBBF24;
+  --color-accent-subtle: #2D1F00;
+  --color-bg-primary:    #111110;
+  --color-bg-secondary:  #191815;
+  --color-bg-tertiary:   #211F1A;
+  --color-text-primary:  #F5F0E8;
+  --color-text-secondary:#BFB09A;
+  --color-text-muted:    #7A6B56;
+  --color-text-inverse:  #111110;
+  --color-border:        #252320;
+  --color-border-hover:  #3A3228;
+}
 
-  /* Borders */
-  --color-border: #E5E5E5;
-  --color-border-hover: #D4D4D4;
+/* ═══════════════════════════════════════════════════
+   PALETTE 4 — Light-First Violet
+   ═══════════════════════════════════════════════════ */
+.theme-violet {
+  --color-accent:        #7C3AED;
+  --color-accent-hover:  #6D28D9;
+  --color-accent-subtle: #EDE9FE;
+  --color-bg-primary:    #FFFFFF;
+  --color-bg-secondary:  #F5F3FF;
+  --color-bg-tertiary:   #EDE9FE;
+  --color-text-primary:  #1E1B4B;
+  --color-text-secondary:#3730A3;
+  --color-text-muted:    #7C79B8;
+  --color-text-inverse:  #FFFFFF;
+  --color-border:        #E5E7EB;
+  --color-border-hover:  #C4B5FD;
+}
+.dark.theme-violet {
+  --color-accent:        #8B5CF6;
+  --color-accent-hover:  #A78BFA;
+  --color-accent-subtle: #1C0D40;
+  --color-bg-primary:    #0F0D1A;
+  --color-bg-secondary:  #150E2A;
+  --color-bg-tertiary:   #1C1440;
+  --color-text-primary:  #F5F3FF;
+  --color-text-secondary:#B4A8D8;
+  --color-text-muted:    #7060A8;
+  --color-text-inverse:  #0F0D1A;
+  --color-border:        #1E1A35;
+  --color-border-hover:  #2D2050;
+}
 
-  /* Semantic */
+/* ═══════════════════════════════════════════════════
+   SHARED TOKENS (same across all palettes)
+   ═══════════════════════════════════════════════════ */
+:root {
   --color-success: #22C55E;
   --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-info: #3B82F6;
+  --color-error:   #EF4444;
+  --color-info:    #3B82F6;
 
-  /* Typography — CSS vars reference next/font variables */
   --font-sans: var(--font-geist-sans), 'Inter', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), 'JetBrains Mono', monospace;
 
-  /* Layout */
   --nav-height: 3.5rem;
-  --max-width: 72rem;
+  --max-width:  72rem;
 
-  /* Radius */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-sm:   0.375rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
   --radius-full: 9999px;
 
-  /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.05);
 }
-
-/* ═══════════════════════════════════════════════════
-   DESIGN TOKENS — Dark Mode
-   next-themes sets class="dark" on <html>
-   ═══════════════════════════════════════════════════ */
 .dark {
-  --color-accent: #E8865A;
-  --color-accent-hover: #F09A6E;
-  --color-accent-subtle: #2A1F18;
-
-  --color-bg-primary: #0F1117;
-  --color-bg-secondary: #161B27;
-  --color-bg-tertiary: #1E2433;
-
-  --color-text-primary: #F5F5F5;
-  --color-text-secondary: #A3A3A3;
-  --color-text-muted: #6B7280;
-  --color-text-inverse: #0F1117;
-
-  --color-border: #1E2433;
-  --color-border-hover: #2E3446;
-
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
@@ -96,7 +177,7 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms ease, color 200ms ease;
+    transition: background-color 250ms ease, color 250ms ease;
   }
 
   code, pre, kbd, samp {
@@ -119,9 +200,7 @@
    UTILITIES
    ═══════════════════════════════════════════════════ */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  .text-balance { text-wrap: balance; }
 
   .bento-grid {
     display: grid;

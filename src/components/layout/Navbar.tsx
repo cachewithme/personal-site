@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { PaletteSwitcher } from "@/components/ui/PaletteSwitcher";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -44,7 +45,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-mono text-sm font-semibold text-[var(--color-text-primary)] hover:text-accent transition-colors duration-150"
+            className="font-mono text-sm font-semibold text-accent hover:opacity-80 transition-opacity duration-150"
           >
             cachewithme.in
           </Link>
@@ -70,8 +71,10 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Desktop right — theme toggle + CTA */}
+          {/* Desktop right — palette switcher + theme toggle + CTA */}
           <div className="hidden md:flex items-center gap-3">
+            <PaletteSwitcher />
+            <div className="w-px h-4 bg-[var(--color-border)]" />
             <ThemeToggle />
             <Link
               href="/connect"
@@ -124,11 +127,15 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <div className="mt-3 pt-3 border-t border-[var(--color-border)]">
+              <div className="mt-3 pt-3 border-t border-[var(--color-border)] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-[var(--color-text-muted)]">Palette</span>
+                  <PaletteSwitcher />
+                </div>
                 <Link
                   href="/connect"
                   onClick={() => setMobileOpen(false)}
-                  className="flex justify-center px-4 py-2.5 rounded-full text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-colors duration-150"
+                  className="px-4 py-2 rounded-full text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-colors duration-150"
                 >
                   Let&apos;s Talk →
                 </Link>

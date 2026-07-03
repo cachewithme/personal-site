@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { PaletteProvider } from "@/components/layout/PaletteProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -39,19 +40,31 @@ export const metadata: Metadata = {
     site: "@cacheWithMe",
     creator: "@cacheWithMe",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
+
+// Runs before React hydration to avoid flash of wrong palette
+const paletteScript = `
+(function(){
+  try {
+    var p = localStorage.getItem('cwm-palette');
+    var valid = ['blueprint','emerald','amber','violet'];
+    if (p && p !== 'blueprint' && valid.indexOf(p) !== -1) {
+      document.documentElement.classList.add('theme-' + p);
+    }
+  } catch(e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Must run before paint to prevent palette flash */}
+        <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
@@ -61,11 +74,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <PaletteProvider>
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </PaletteProvider>
         </ThemeProvider>
       </body>
     </html>

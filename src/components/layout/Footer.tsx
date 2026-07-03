@@ -32,7 +32,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Link
               href="/"
-              className="font-mono text-sm font-semibold text-[var(--color-text-primary)] hover:text-accent transition-colors duration-150"
+              className="font-mono text-sm font-semibold text-accent hover:opacity-80 transition-opacity duration-150"
             >
               cachewithme.in
             </Link>
