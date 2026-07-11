@@ -12,15 +12,15 @@ export const siteConfig = {
 
   social: {
     twitter: "https://x.com/cacheWithMe",
-    github: "https://github.com/PLACEHOLDER_YOUR_GITHUB_USERNAME", // <-- fill in
+    github: "https://github.com/cachewithme",
     linkedin: "https://linkedin.com/in/PLACEHOLDER_YOUR_LINKEDIN_SLUG", // <-- fill in
-    email: "developers@amritaelearning.org", // <-- swap to personal email if preferred
+    email: "cachewithme@zohomail.in",
   },
 
   status: {
     badge: "Open to opportunities",
     badgeColor: "green" as "green" | "yellow" | "red" | "gray",
-    company: "Amrita E-learning",
+    company: "Amrita Vishwa Vidyapeetham, Faridabad",
     location: "India",
   },
 

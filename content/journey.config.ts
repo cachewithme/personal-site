@@ -24,7 +24,7 @@ export const journeyConfig = {
     {
       type: "work" as const,
       title: "Software Engineer",
-      organization: "Amrita E-learning",
+      organization: "Amrita Vishwa Vidyapeetham, Faridabad",
       location: "India",
       startDate: "PLACEHOLDER_START_YEAR_MONTH", // e.g. "2022-06"
       endDate: undefined,

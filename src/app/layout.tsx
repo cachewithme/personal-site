@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     siteName: "cachewithme.in",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/og", width: 1200, height: 630, alt: "cachewithme.in" }],
   },
   twitter: {
     card: "summary_large_image",

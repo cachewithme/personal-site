@@ -36,16 +36,15 @@ export const workConfig = {
     {
       slug: "medsum",
       title: "MedSum — AI Medical Scribe",
-      tagline: "PLACEHOLDER — one-line pitch for MedSum",
+      tagline: "AI-powered scribe that converts clinical conversations into structured SOAP notes",
       description:
-        "PLACEHOLDER — describe what MedSum does, the problem it solves, and its impact. 2-3 sentences.",
+        "Voice-first clinical documentation platform deployed across hospitals in India. Processes real-time audio, generates structured SOAP notes, and integrates with existing hospital workflows — reducing manual documentation effort significantly.",
       status: "live" as ProjectStatus,
       featured: true,
       categories: ["product", "ai-ml", "healthcare"] as ProjectCategory[],
-      tech: ["PLACEHOLDER_TECH_1", "PLACEHOLDER_TECH_2", "PLACEHOLDER_TECH_3"],
+      tech: ["Python", "FastAPI", "Flutter", "OpenAI", "WebSockets"],
       year: 2024,
       links: {
-        live: "PLACEHOLDER_LIVE_URL", // remove if no public URL
         caseStudy: "/work/medsum",
       },
       coverImage: "/images/work/medsum.png", // PLACEHOLDER — add screenshot
