@@ -51,7 +51,7 @@ export const connectConfig = {
       description:
         "Genuine hellos are always welcome. If you've read something I wrote or used a Lab tool and want to share feedback, that makes my day.",
       cta: "Send an email →",
-      href: "mailto:developers@amritaelearning.org", // PLACEHOLDER — swap to personal email
+      href: "mailto:cachewithme@zohomail.in",
       icon: "Mail",
     },
   ] as ConnectIntent[],
