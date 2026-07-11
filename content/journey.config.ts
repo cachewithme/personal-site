@@ -3,6 +3,8 @@
 // Use "YYYY-MM" format for all dates
 // ============================================================
 
+import { siteConfig } from "./site.config";
+
 export interface TimelineItem {
   type: "work" | "education" | "milestone";
   title: string;
@@ -24,9 +26,9 @@ export const journeyConfig = {
     {
       type: "work" as const,
       title: "Software Engineer",
-      organization: "Amrita Vishwa Vidyapeetham, Faridabad",
-      location: "India",
-      startDate: "PLACEHOLDER_START_YEAR_MONTH", // e.g. "2022-06"
+      organization: siteConfig.status.company,
+      location: siteConfig.status.location,
+      startDate: "2023-03",
       endDate: undefined,
       current: true,
       description:
@@ -38,14 +40,13 @@ export const journeyConfig = {
       ],
       tech: ["PLACEHOLDER_TECH_1", "PLACEHOLDER_TECH_2"],
     },
-    // PLACEHOLDER — add previous work experience here (copy the block above)
     {
       type: "work" as const,
-      title: "PLACEHOLDER — Previous Role",
-      organization: "PLACEHOLDER — Previous Company",
-      location: "PLACEHOLDER — City, India",
-      startDate: "PLACEHOLDER_START_YEAR_MONTH",
-      endDate: "PLACEHOLDER_END_YEAR_MONTH",
+      title: "PLACEHOLDER — Role at Samsung",
+      organization: "Samsung",
+      location: "India",
+      startDate: "2013-06",
+      endDate: "2016-04",
       current: false,
       description: "PLACEHOLDER — describe this role.",
       highlights: [
@@ -54,14 +55,13 @@ export const journeyConfig = {
       ],
       tech: ["PLACEHOLDER"],
     },
-    // PLACEHOLDER — add education below
     {
       type: "education" as const,
-      title: "PLACEHOLDER — Degree (e.g. B.Tech Computer Science)",
-      organization: "PLACEHOLDER — University Name",
-      location: "PLACEHOLDER — City, India",
-      startDate: "PLACEHOLDER_START_YEAR_MONTH",
-      endDate: "PLACEHOLDER_END_YEAR_MONTH",
+      title: "B.Tech, Computer Science & Engineering",
+      organization: "NIT Jamshedpur",
+      location: "Jamshedpur, Jharkhand",
+      startDate: "2009",
+      endDate: "2013",
       current: false,
       description: "PLACEHOLDER — brief note about your degree or specialisation.",
     },

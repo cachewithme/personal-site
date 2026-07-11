@@ -2,6 +2,8 @@
 // HERO CONFIG — homepage hero section (fill before Week 2)
 // ============================================================
 
+import { siteConfig } from "./site.config";
+
 export const heroConfig = {
   greeting: "Hi, I'm Abhishek",
 
@@ -9,17 +11,16 @@ export const heroConfig = {
   headline: "Backend Engineer building AI-powered\nsystems that scale and ship.",
 
   // Supporting text — 1-2 sentences
-  subheadline:
-    "6 years turning complex requirements into production-ready backends. Currently at Amrita Vishwa Vidyapeetham, Faridabad, building medical AI systems.",
+  subheadline: `6 years turning complex requirements into production-ready backends. Currently at ${siteConfig.status.company}, building medical AI systems.`,
 
   primaryCta: { label: "See My Work →", href: "/work" },
   secondaryCta: { label: "Let's Talk", href: "/connect" },
 
   status: {
-    company: "Amrita Vishwa Vidyapeetham, Faridabad",
-    location: "India",
-    badge: "Open to opportunities",
-    badgeColor: "green" as "green" | "yellow" | "red" | "gray",
+    company: siteConfig.status.company,
+    location: siteConfig.status.location,
+    badge: siteConfig.status.badge,
+    badgeColor: siteConfig.status.badgeColor,
   },
 
   // Profile photo — add your photo at public/images/avatar.jpg

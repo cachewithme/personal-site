@@ -3,6 +3,8 @@
 // Update LinkedIn URL before launch
 // ============================================================
 
+import { siteConfig } from "./site.config";
+
 export interface ConnectIntent {
   id: string;
   title: string;
@@ -42,7 +44,7 @@ export const connectConfig = {
       description:
         "Happy to chat backend architecture, career transitions, or the AI landscape. Find me on X where I share what I'm learning.",
       cta: "Find me on X →",
-      href: "https://x.com/cacheWithMe",
+      href: siteConfig.social.twitter,
       icon: "MessageCircle",
     },
     {
@@ -51,7 +53,7 @@ export const connectConfig = {
       description:
         "Genuine hellos are always welcome. If you've read something I wrote or used a Lab tool and want to share feedback, that makes my day.",
       cta: "Send an email →",
-      href: "mailto:cachewithme@zohomail.in",
+      href: `mailto:${siteConfig.social.email}`,
       icon: "Mail",
     },
   ] as ConnectIntent[],
