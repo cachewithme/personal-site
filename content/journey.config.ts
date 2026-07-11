@@ -42,18 +42,20 @@ export const journeyConfig = {
     },
     {
       type: "work" as const,
-      title: "PLACEHOLDER — Role at Samsung",
+      title: "Software Engineer",
       organization: "Samsung",
       location: "India",
       startDate: "2013-06",
       endDate: "2016-04",
       current: false,
-      description: "PLACEHOLDER — describe this role.",
+      description:
+        "Developed core Android system apps shipped on Samsung flagship devices. Worked across Android 4.3, 4.4, and 4.5 on the Clock app (Alarm, World Clock, Stopwatch, Timer) and Calculator, targeting models including Galaxy S4, S5, and multiple tablet form factors.",
       highlights: [
-        "PLACEHOLDER — achievement",
-        "PLACEHOLDER — achievement",
+        "Built and maintained Clock app with 4 modules — Alarm, World Clock, Stopwatch, and Timer — across Android 4.3–4.5",
+        "Shipped Calculator app on Galaxy S4, S5, and Samsung tablet lineup",
+        "Worked on system-level Android development targeting multiple screen sizes and hardware configurations",
       ],
-      tech: ["PLACEHOLDER"],
+      tech: ["Android", "Java", "Android SDK"],
     },
     {
       type: "education" as const,
