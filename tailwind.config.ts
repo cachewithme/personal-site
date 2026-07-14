@@ -61,7 +61,10 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    require("@tailwindcss/typography"),
+  ],
+  // prose colors wired to site CSS vars so dark mode works automatically
 };
 
 export default config;
