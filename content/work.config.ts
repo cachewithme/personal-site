@@ -30,12 +30,12 @@ export interface Project {
 
 export const workConfig = {
   // Slug of the project shown in the featured card at top of /work
-  featuredSlug: "medsum",
+  featuredSlug: "AI Medical Scribe",
 
   projects: [
     {
-      slug: "medsum",
-      title: "MedSum — AI Medical Scribe",
+      slug: "AI Medical Scribe",
+      title: "AI Medical Scribe",
       tagline: "AI-powered scribe that converts clinical conversations into structured SOAP notes",
       description:
         "Voice-first clinical documentation platform deployed across hospitals in India. Processes real-time audio, generates structured SOAP notes, and integrates with existing hospital workflows — reducing manual documentation effort significantly.",
@@ -45,9 +45,9 @@ export const workConfig = {
       tech: ["Python", "FastAPI", "Flutter", "OpenAI", "WebSockets"],
       year: 2024,
       links: {
-        caseStudy: "/work/medsum",
+        caseStudy: "/work/ai-medical-scribe",
       },
-      coverImage: "/images/work/medsum.png", // PLACEHOLDER — add screenshot
+      coverImage: "/images/work/ai-medical-scribe.png", // PLACEHOLDER — add screenshot
     },
     {
       slug: "project-2",
