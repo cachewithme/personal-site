@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPost, formatDate } from "@/lib/posts";
 import { writingConfig } from "@content/writing.config";
+import { siteConfig } from "@content/site.config";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -46,8 +47,33 @@ export default function PostPage({ params }: { params: { slug: string } }) {
     writingConfig.categories.find((c) => c.value === meta.category)?.label ??
     meta.category;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: meta.title,
+    description: meta.description,
+    datePublished: meta.date,
+    keywords: meta.tags.join(", "),
+    url: `${siteConfig.url}/writing/${meta.slug}`,
+    author: {
+      "@type": "Person",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: {
+      "@type": "Person",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    image: `${siteConfig.url}/og?title=${encodeURIComponent(meta.title)}`,
+  };
+
   return (
     <div className="container-site py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Link
         href="/writing"
         className="inline-flex items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-accent transition-colors mb-10"

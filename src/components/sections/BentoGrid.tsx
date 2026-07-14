@@ -3,6 +3,7 @@ import { workConfig } from "@content/work.config";
 import { labConfig } from "@content/lab.config";
 import { stackConfig } from "@content/stack.config";
 import { siteConfig } from "@content/site.config";
+import { getAllPosts } from "@/lib/posts";
 import { cn } from "@/lib/utils";
 
 // Decorative contribution-style grid: 7 rows (Mon–Sun) × 15 weeks, row-major
@@ -99,23 +100,46 @@ function FeaturedWorkCard() {
 }
 
 function LatestArticleCard() {
+  const latest = getAllPosts()[0] ?? null;
+
   return (
     <BentoCard className="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col justify-between min-h-[180px]">
       <CardLabel>Latest Article</CardLabel>
-      <div className="flex-1 flex flex-col items-center justify-center text-center py-4 gap-2">
-        <p className="text-sm text-[var(--color-text-secondary)] text-balance leading-snug">
-          First article dropping soon.
-        </p>
-        <p className="text-xs text-[var(--color-text-muted)]">
-          System design · AI · Healthcare
-        </p>
-      </div>
-      <Link
-        href="/writing"
-        className="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
-      >
-        See Writing →
-      </Link>
+      {latest ? (
+        <>
+          <div className="flex-1 py-1">
+            <p className="text-sm font-semibold text-[var(--color-text-primary)] leading-snug mb-1.5 line-clamp-2">
+              {latest.title}
+            </p>
+            <p className="text-xs text-[var(--color-text-muted)]">
+              {latest.readingTime} min read
+            </p>
+          </div>
+          <Link
+            href={`/writing/${latest.slug}`}
+            className="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            Read →
+          </Link>
+        </>
+      ) : (
+        <>
+          <div className="flex-1 flex flex-col items-center justify-center text-center py-4 gap-2">
+            <p className="text-sm text-[var(--color-text-secondary)] text-balance leading-snug">
+              First article dropping soon.
+            </p>
+            <p className="text-xs text-[var(--color-text-muted)]">
+              System design · AI · Healthcare
+            </p>
+          </div>
+          <Link
+            href="/writing"
+            className="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            See Writing →
+          </Link>
+        </>
+      )}
     </BentoCard>
   );
 }
@@ -254,7 +278,7 @@ function CurrentlyBuildingCard() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h3 className="text-base font-semibold text-[var(--color-text-primary)] mb-1">
-            MedSum v2 — AI-powered clinical documentation
+            AI Medical Scribe v2 — clinical documentation
           </h3>
           <p className="text-sm text-[var(--color-text-secondary)]">
             Rebuilding the core pipeline with improved accuracy, multi-language
@@ -262,7 +286,7 @@ function CurrentlyBuildingCard() {
           </p>
         </div>
         <Link
-          href="/work/medsum"
+          href="/work/ai-medical-scribe"
           className="shrink-0 text-sm font-medium text-accent hover:text-accent-hover transition-colors whitespace-nowrap"
         >
           Learn more →

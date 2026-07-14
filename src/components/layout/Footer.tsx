@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { siteConfig } from "@content/site.config";
 
 const FOOTER_LINKS = {
   connect: [
-    { label: "LinkedIn", href: "https://linkedin.com/in/PLACEHOLDER_LINKEDIN_SLUG" },
-    { label: "GitHub", href: "https://github.com/PLACEHOLDER_GITHUB_USERNAME" },
-    { label: "X (@cacheWithMe)", href: "https://x.com/cacheWithMe" },
-    { label: "Email", href: "mailto:developers@amritaelearning.org" },
+    { label: "LinkedIn", href: siteConfig.social.linkedin },
+    { label: "GitHub", href: siteConfig.social.github },
+    { label: "X (@cacheWithMe)", href: siteConfig.social.twitter },
+    { label: "Email", href: `mailto:${siteConfig.social.email}` },
   ],
   navigate: [
     { label: "Work", href: "/work" },
@@ -84,7 +85,7 @@ function FooterColumn({
       </h4>
       <ul className="space-y-2">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.label}>
             {external || link.href.startsWith("http") || link.href.startsWith("mailto") ? (
               <a
                 href={link.href}

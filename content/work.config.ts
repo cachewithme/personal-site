@@ -30,11 +30,11 @@ export interface Project {
 
 export const workConfig = {
   // Slug of the project shown in the featured card at top of /work
-  featuredSlug: "AI Medical Scribe",
+  featuredSlug: "ai-medical-scribe",
 
   projects: [
     {
-      slug: "AI Medical Scribe",
+      slug: "ai-medical-scribe",
       title: "AI Medical Scribe",
       tagline: "AI-powered scribe that converts clinical conversations into structured SOAP notes",
       description:

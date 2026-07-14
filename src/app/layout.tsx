@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { PaletteProvider } from "@/components/layout/PaletteProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { siteConfig } from "@content/site.config";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -19,18 +20,16 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cachewithme.in"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Abhishek — Let's Cache In..",
-    template: "%s | cachewithme.in",
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s | cachewithme.in`,
   },
-  description:
-    "Backend engineer building AI-powered systems that scale and ship. 6 years turning complex requirements into production-ready backends.",
+  description: siteConfig.description,
   openGraph: {
-    title: "Abhishek — Let's Cache In..",
-    description:
-      "Backend engineer building AI-powered systems that scale and ship.",
-    url: "https://cachewithme.in",
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    url: siteConfig.url,
     siteName: "cachewithme.in",
     locale: "en_IN",
     type: "website",
@@ -42,6 +41,7 @@ export const metadata: Metadata = {
     creator: "@cacheWithMe",
   },
   robots: { index: true, follow: true },
+  alternates: { canonical: siteConfig.url },
 };
 
 // Runs before React hydration to avoid flash of wrong palette

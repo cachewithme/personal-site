@@ -41,7 +41,7 @@ export const labConfig = {
       slug: "medical-note-summarizer",
       title: "Medical Note Summarizer",
       description:
-        "Paste a clinical note and get a structured SOAP summary powered by AI. Built on the same pipeline as MedSum.",
+        "Paste a clinical note and get a structured SOAP summary powered by AI. Built on the same pipeline as the clinical documentation system.",
       status: "coming-soon" as LabStatus,
       category: "ai-demo" as LabCategory,
       tech: ["FastAPI", "Python", "OpenAI"],

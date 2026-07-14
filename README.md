@@ -177,6 +177,136 @@ git push
 
 ---
 
+---
+
+## SEO Implementation
+
+### What was implemented and why
+
+#### 1. Meta tags — title, description, OpenGraph, Twitter Card
+**Where:** `src/app/layout.tsx` (global) + per-page `metadata` exports + `generateMetadata` on dynamic routes.
+
+Every page has a unique `<title>` and `<meta name="description">`. The title template (`%s | cachewithme.in`) ensures sub-pages show as "Writing | cachewithme.in" rather than the default. OpenGraph tags control how the link looks when shared on LinkedIn, Slack, WhatsApp. Twitter Card gives a large image preview on X.
+
+**Benefit:** Controls your SERP snippet. A well-written description is the difference between someone clicking and scrolling past.
+
+---
+
+#### 2. `metadataBase` + canonical URL
+**Where:** `src/app/layout.tsx`
+
+```ts
+metadataBase: new URL("https://cachewithme.in")
+alternates: { canonical: siteConfig.url }
+```
+
+`metadataBase` tells Next.js how to resolve relative URLs in all metadata. Without it, `/og` becomes a broken relative path in the OG image tag. The canonical tag signals to Google which URL is the authoritative version of the page, preventing duplicate-content penalties if the site is reachable at multiple URLs (e.g. with and without `www`).
+
+**Benefit:** Prevents crawl budget waste and duplicate content dilution.
+
+---
+
+#### 3. Dynamic OG image per page
+**Where:** `src/app/og/route.tsx` — Edge runtime image generator.
+
+Every blog post gets a unique 1200×630px preview image via `/og?title=Your+Post+Title`. The post's `generateMetadata` sets this as the OG image.
+
+**Benefit:** Posts with custom preview images get 2–3x higher click-through when shared on social media compared to sites with a single generic image.
+
+---
+
+#### 4. `/sitemap.xml`
+**Where:** `src/app/sitemap.ts`
+
+Auto-generated on every build. Covers:
+- All static pages (`/`, `/work`, `/writing`, `/lab`, `/journey`, `/stack`, `/connect`)
+- Live work projects (`/work/ai-medical-scribe`)
+- Live lab tools (`/lab/jwt-decoder`, `/lab/cron-builder`)
+- Every blog post with its actual publish date
+
+**Benefit:** Tells Google which pages to crawl and in what priority order. New blog posts get indexed faster (hours vs. days) because the sitemap is submitted to Search Console.
+
+---
+
+#### 5. `/robots.txt`
+**Where:** `src/app/robots.ts`
+
+```
+User-agent: *
+Allow: /
+Disallow: /og
+Sitemap: https://cachewithme.in/sitemap.xml
+```
+
+Allows all crawlers on all routes except `/og` (an internal image-generation endpoint that would waste crawl budget if indexed).
+
+**Benefit:** Keeps crawl budget focused on real content pages.
+
+---
+
+#### 6. JSON-LD Structured Data
+**Where:**
+- `src/app/page.tsx` — `WebSite` + `Person` schemas
+- `src/app/writing/[slug]/page.tsx` — `TechArticle` schema per post
+
+JSON-LD is a machine-readable layer of context injected as `<script type="application/ld+json">`. Google reads it to understand who the site is about, what the person does, and what type of content is published.
+
+**`Person` schema** (homepage):
+```json
+{
+  "@type": "Person",
+  "name": "Abhishek",
+  "jobTitle": "Software Engineer",
+  "worksFor": { "name": "Amrita Vishwa Vidyapeetham, Faridabad" },
+  "sameAs": ["https://github.com/cachewithme", "https://x.com/cacheWithMe"],
+  "knowsAbout": ["Backend Engineering", "AI Systems", "Healthcare Technology"]
+}
+```
+
+**`TechArticle` schema** (each blog post):
+```json
+{
+  "@type": "TechArticle",
+  "headline": "Post title",
+  "datePublished": "2025-06-20",
+  "author": { "@type": "Person", "name": "Abhishek", "url": "https://cachewithme.in" }
+}
+```
+
+**Benefit:**
+- Enables **rich results** in Google — article cards with author photo, publish date, and reading time shown directly in search results
+- Strengthens **E-E-A-T** (Experience, Expertise, Authoritativeness, Trustworthiness) — Google's quality signal for ranking. A Person schema with matching social profiles and professional context is a direct input to this score
+- `sameAs` links (GitHub, X, LinkedIn) tell Google these profiles belong to the same entity, consolidating your authority signal across platforms
+
+---
+
+#### 7. RSS Feed
+**Where:** `src/app/feed.xml/route.ts`
+
+Serves valid RSS 2.0 XML at `/feed.xml` with all posts, their descriptions, publish dates, and direct URLs.
+
+**Benefit:** RSS readers and content aggregators can discover and syndicate posts, increasing reach. Also a signal that the site is a genuine publishing platform, not a static brochure.
+
+---
+
+#### 8. All metadata sourced from `site.config.ts`
+**Where:** `content/site.config.ts`
+
+`layout.tsx`, `Footer.tsx`, JSON-LD schemas, and the RSS feed all read from the same config. No strings duplicated across files.
+
+**Benefit:** When you update your email, employer, or social handles, it propagates everywhere — including meta tags and structured data — in one edit. Stale metadata (wrong email in a JSON-LD schema) is a common SEO oversight; this architecture prevents it.
+
+---
+
+### How to verify
+
+- **Rich results:** Paste any page URL into [Google Rich Results Test](https://search.google.com/test/rich-results)
+- **Meta tags:** Use [opengraph.xyz](https://www.opengraph.xyz) to preview OG images per URL
+- **Sitemap:** Visit `https://cachewithme.in/sitemap.xml` directly
+- **Structured data:** Use [Schema.org Validator](https://validator.schema.org/)
+
+---
+
 ## Project Structure (quick reference)
 
 ```
